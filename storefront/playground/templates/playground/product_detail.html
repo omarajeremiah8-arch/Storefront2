@@ -1,0 +1,37 @@
+{% extends 'playground/base.html' %}
+
+{% block title %}
+  {{ product.name }} - Storefront
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>{{ product.name }}</h1>
+    <p>
+      <strong>Category:</strong> {{ product.category.name }}
+    </p>
+    <p>
+      <strong>Price:</strong> ${{ product.price }}
+    </p>
+    <p>
+      <strong>Stock:</strong> {{ product.stock }} units
+    </p>
+    <p>
+      <strong>Description:</strong>
+    </p>
+    <p>{{ product.description }}</p>
+
+    {% if product.stock > 0 %}
+      <h3>Add to Cart</h3>
+      <form method="post" style="max-width: 300px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    {% else %}
+      <p class="stock-badge" style="background-color: #6c757d;">Out of Stock</p>
+    {% endif %}
+  </div>
+
+  <a href="{% url 'product_list' %}" class="btn">Back to Products</a>
+{% endblock %}
